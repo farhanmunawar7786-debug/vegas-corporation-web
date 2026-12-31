@@ -9,7 +9,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 function writePage(relPath, html) {
   const full = path.join(ROOT, relPath);
   fs.mkdirSync(path.dirname(full), { recursive: true });
-  fs.writeFileSync(full, html, 'utf8');
+  fs.writeFileSync(full, html.trimStart(), 'utf8');
 }
 
 function getPrefix(slug) {
@@ -34,7 +34,7 @@ function renderHead({ title, desc, slug, jsonLd = '', ogImage = 'assets/images/h
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>${title}</title>
   <meta name="description" content="${desc.replace(/"/g, '&quot;')}" />
   <link rel="canonical" href="${canonical}" />
@@ -262,7 +262,7 @@ function renderServiceCard(s, prefix) {
   return `
   <article class="service-card reveal" data-category="${s.category}">
     <a class="service-card-media" href="${pageUrl(prefix, s.slug)}">
-      <img src="${prefix}${s.image}" alt="${s.title} by Vegas Corporation Bangalore" loading="lazy" />
+      <img src="${prefix}${s.image}" alt="${s.title} by Vegas Corporation Bangalore" decoding="async" />
       <span class="service-tag">${s.badge}</span>
     </a>
     <div class="service-card-body">
@@ -284,7 +284,7 @@ function renderProjectCard(proj, prefix) {
   return `
   <article class="project-card reveal" data-category="${proj.category}">
     <div class="project-media">
-      <img src="${prefix}${proj.image}" alt="${proj.name} — Vegas Corporation" loading="lazy" />
+      <img src="${prefix}${proj.image}" alt="${proj.name} — Vegas Corporation" decoding="async" />
       ${logoHtml}
     </div>
     <div class="project-body">
@@ -443,15 +443,15 @@ ${renderHeader('', 'home')}
       </div>
 
       <!-- QUICK PILLS FOR ADDITIONAL NEW SERVICES -->
-      <div style="margin-top:32px;padding:24px 28px;border-radius:20px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap" class="reveal">
-        <span style="font-family:var(--font-display);font-weight:700;color:var(--ink);font-size:0.96rem">More Fabrication Divisions:</span>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="pill-tag" style="padding:7px 14px;font-size:0.84rem;background:#fff" href="services/mezzanine-floors/">Mezzanine Floors →</a>
-          <a class="pill-tag" style="padding:7px 14px;font-size:0.84rem;background:#fff" href="services/architectural-metalwork/">Architectural Canopies →</a>
-          <a class="pill-tag" style="padding:7px 14px;font-size:0.84rem;background:#fff" href="services/stainless-steel-fabrication/">SS 304/316 Fabrication →</a>
-          <a class="pill-tag" style="padding:7px 14px;font-size:0.84rem;background:#fff" href="services/cnc-laser-cutting/">CNC Laser Cutting →</a>
-          <a class="pill-tag" style="padding:7px 14px;font-size:0.84rem;background:#fff" href="services/scaffolding-mep-supports/">Scaffolding &amp; MEP →</a>
-          <a class="pill-tag" style="padding:7px 14px;font-size:0.84rem;background:#fff" href="services/fire-escape-staircases/">Fire Escape Stairs →</a>
+      <div class="more-services-strip reveal">
+        <span class="more-services-label">More Fabrication Divisions:</span>
+        <div class="more-services-pills">
+          <a class="pill-tag" href="services/mezzanine-floors/">Mezzanine Floors →</a>
+          <a class="pill-tag" href="services/architectural-metalwork/">Architectural Canopies →</a>
+          <a class="pill-tag" href="services/stainless-steel-fabrication/">SS 304/316 Fabrication →</a>
+          <a class="pill-tag" href="services/cnc-laser-cutting/">CNC Laser Cutting →</a>
+          <a class="pill-tag" href="services/scaffolding-mep-supports/">Scaffolding &amp; MEP →</a>
+          <a class="pill-tag" href="services/fire-escape-staircases/">Fire Escape Stairs →</a>
         </div>
       </div>
     </div>
@@ -1062,7 +1062,7 @@ ${renderHeader(slug, 'contact')}
               <span class="contact-info-icon">${ICONS.phone}</span>
               <div>
                 <strong>Call Us</strong>
-                <p><a href="tel:${SITE.phonePrimaryRaw}">${SITE.phonePrimary}</a> &nbsp;·&nbsp; <a href="tel:${SITE.phoneSecondaryRaw}">${SITE.phoneSecondary}</a></p>
+                <p style="display:flex;flex-direction:column;gap:3px"><a href="tel:${SITE.phonePrimaryRaw}">${SITE.phonePrimary}</a><a href="tel:${SITE.phoneSecondaryRaw}">${SITE.phoneSecondary}</a></p>
               </div>
             </div>
             <div class="contact-info-row">

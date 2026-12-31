@@ -69,7 +69,14 @@
 
 /* Reset & Base */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+}
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -78,6 +85,18 @@ body {
   color: var(--slate);
   background: var(--white);
   overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+/* Prevent CSS Grid & Flex children from forcing horizontal overflow on mobile */
+.hero-inner > *, .service-hero-grid > *, .founder-split > *,
+.estimator-card > *, .contact-grid > *, .pillar-grid > *,
+.services-grid > *, .projects-grid > *, .variants-grid > *,
+.process-grid > *, .features-grid > *, .jobs-grid > *,
+.footer-grid > *, .form-grid > *, .pillar-card > *,
+.contact-info-row > *, .hero-kpi-strip > * {
+  min-width: 0;
+  max-width: 100%;
 }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
@@ -90,8 +109,9 @@ h1, h2, h3, h4, h5 {
   letter-spacing: -0.025em;
   line-height: 1.12;
   font-weight: 800;
+  overflow-wrap: break-word;
 }
-p { margin: 0; }
+p, li, td, th, a { overflow-wrap: break-word; }
 
 .container {
   width: 100%;
@@ -136,11 +156,14 @@ p { margin: 0; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  max-width: 100%;
+  flex-wrap: nowrap;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.11em;
+  line-height: 1.35;
   color: var(--precision-hover);
   background: var(--ice);
   border: 1px solid var(--ice-border);
@@ -150,6 +173,7 @@ p { margin: 0; }
 .eyebrow-dot {
   width: 6px;
   height: 6px;
+  flex-shrink: 0;
   border-radius: 2px;
   background: var(--precision);
 }
@@ -1143,6 +1167,28 @@ p { margin: 0; }
 }
 a.pill-tag:hover { background: var(--precision); color: var(--white); border-color: var(--precision); }
 
+/* More Fabrication Divisions Strip */
+.more-services-strip {
+  margin-top: 28px;
+  padding: 22px 26px;
+  border-radius: var(--r-lg);
+  background: var(--mist);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.more-services-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 0.94rem;
+}
+.more-services-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.more-services-pills .pill-tag { padding: 7px 13px; font-size: 0.82rem; background: var(--white); }
+
 /* ==========================================================================
    INTERACTIVE ESTIMATOR
    ========================================================================== */
@@ -1416,31 +1462,244 @@ textarea.form-control { min-height: 112px; resize: vertical; }
 }
 
 /* ==========================================================================
-   RESPONSIVE
+   RESPONSIVE — Bulletproof Mobile Layout (320px to 1120px)
    ========================================================================== */
 @media (max-width: 1120px) {
   .services-grid, .projects-grid, .variants-grid { grid-template-columns: repeat(2, 1fr); }
   .process-grid, .features-grid { grid-template-columns: repeat(2, 1fr); }
   .pillar-grid { grid-template-columns: 1fr; }
-  .overlap-strip { margin-top: -36px; }
+  .overlap-strip { margin-top: -32px; }
   .footer-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
 @media (max-width: 960px) {
   .nav, .header-actions .hide-sm { display: none; }
   .mobile-toggle { display: inline-flex; }
-  .hero-inner, .service-hero-grid, .founder-split, .estimator-card, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
-  .hero-navy, .hero-light { padding: 48px 0 76px; }
-  .cta-banner { padding: 38px 28px; }
-  .estimator-left, .estimator-right { padding: 30px 24px; }
+  .hero-inner, .service-hero-grid, .founder-split, .estimator-card, .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .hero-navy, .hero-light { padding: 44px 0 68px; }
+  .cta-banner { padding: 36px 24px; }
+  .estimator-left, .estimator-right { padding: 28px 22px; }
 }
+
 @media (max-width: 640px) {
-  .section { padding: 62px 0; }
-  .services-grid, .projects-grid, .variants-grid, .process-grid, .features-grid, .jobs-grid, .form-grid, .hero-kpi-grid { grid-template-columns: 1fr; }
+  :root { --header-h: 64px; }
+  body { font-size: 15px; line-height: 1.6; }
+  .container { padding: 0 16px; }
+  .section { padding: 52px 0; }
+  .section-tight { padding: 42px 0; }
+
+  /* Compact single-line mobile top bar (cuts chrome height by 60%) */
+  .top-strip-inner {
+    min-height: 36px;
+    padding: 5px 0;
+    justify-content: center;
+    gap: 6px;
+  }
+  .top-strip-items:last-child,
+  .top-strip a[href^="mailto:"] { display: none; }
+  .contact-pill-badge {
+    font-size: 11px;
+    padding: 4px 11px;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* Crisp aligned mobile header */
+  .header-inner { gap: 10px; }
+  .brand { gap: 8px; min-width: 0; }
+  .brand-logo { height: 34px; width: auto; flex-shrink: 0; }
+  .brand-name { font-size: 0.94rem; white-space: nowrap; }
+  .brand-tag { font-size: 7.2px; letter-spacing: 0.08em; white-space: nowrap; }
+  .mobile-toggle { width: 42px; height: 42px; flex-shrink: 0; }
+
+  /* Mobile Drawer safe height & smooth touch scroll */
+  .mobile-panel {
+    height: 100vh;
+    height: 100dvh;
+    padding: 18px 18px 28px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mobile-nav-list a { padding: 12px; font-size: 0.96rem; }
+  .mobile-services-group a { padding: 10px 12px; font-size: 0.9rem; }
+
+  /* Eyebrow wraps gracefully on narrow phones */
+  .eyebrow {
+    font-size: 9.8px;
+    letter-spacing: 0.08em;
+    padding: 5px 10px;
+    white-space: normal;
+  }
+
+  /* Hero tuning on 320px–430px */
+  .hero-light, .hero-navy { padding: 30px 0 34px; }
+  .hero-inner { gap: 26px; }
+  .hero-title-light, .hero-title-navy {
+    font-size: clamp(1.7rem, 7.2vw, 2.15rem);
+    line-height: 1.09;
+    letter-spacing: -0.025em;
+    margin-top: 14px;
+  }
+  .hero-lead-light, .hero-lead-navy {
+    font-size: 0.96rem;
+    line-height: 1.58;
+    margin-top: 14px;
+  }
+  .hero-actions, .cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 22px;
+    width: 100%;
+  }
+  .hero-actions .btn, .cta-actions .btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+    padding: 13px 16px;
+    font-size: 0.84rem;
+  }
+  .btn { white-space: normal; text-align: center; line-height: 1.28; }
+  .more-services-strip { padding: 18px 16px; gap: 12px; }
+  .more-services-pills .pill-tag { font-size: 0.78rem; padding: 6px 11px; }
+  .hero-trust-row-light, .hero-trust-row {
+    gap: 10px 16px;
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+  .trust-chip-light, .trust-chip-dark { font-size: 0.81rem; }
+
+  /* Bright Showcase Card & KPI Bar */
+  .hero-showcase-img { aspect-ratio: 16 / 10.2; }
+  .hero-showcase-tag { top: 10px; left: 10px; font-size: 9.2px; padding: 4px 8px; }
   .hero-kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .hero-kpi-cell { padding: 12px 10px; }
+  .hero-kpi-cell strong { font-size: 1.15rem; }
   .hero-kpi-cell:nth-child(2) { border-right: 0; }
   .hero-kpi-cell:nth-child(1), .hero-kpi-cell:nth-child(2) { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-  .footer-grid { grid-template-columns: 1fr; }
-  .top-strip-inner { justify-content: center; text-align: center; }
+
+  /* Clean non-crowded spacing for 3-card pillar strip on phones */
+  .overlap-strip { margin-top: 20px; padding-bottom: 8px; }
+  .pillar-grid { gap: 12px; }
+  .pillar-card { padding: 16px; gap: 13px; border-radius: 14px; }
+  .pillar-icon { width: 52px; height: 52px; border-radius: 11px; }
+  .pillar-icon svg { width: 30px; height: 30px; }
+  .pillar-card h3 { font-size: 0.98rem; line-height: 1.22; }
+  .pillar-card p { font-size: 0.81rem; margin-top: 3px; }
+  .pillar-arrow svg { width: 16px; height: 16px; }
+
+  /* Subpage Structural Navy Hero */
+  .page-hero { padding: 34px 0 40px; }
+  .breadcrumb { font-size: 0.78rem; margin-bottom: 12px; gap: 6px; }
+  .page-hero h1, .page-hero .section-title, .service-hero-grid h1 {
+    font-size: clamp(1.62rem, 6.8vw, 2.05rem) !important;
+    line-height: 1.12;
+    margin-top: 12px;
+  }
+  .section-title { font-size: clamp(1.62rem, 6.6vw, 2rem); margin-top: 12px; }
+  .section-sub { font-size: 0.95rem; line-height: 1.58; margin-top: 10px; }
+  .section-head { margin-bottom: 28px; gap: 16px; }
+  .section-head-center { margin-bottom: 32px; }
+  .section-head .btn { width: 100%; }
+  .service-hero-grid { gap: 24px; }
+
+  /* Filter Pills wrap cleanly without clipping */
+  .filter-bar { gap: 7px; margin-bottom: 22px; }
+  .filter-btn { padding: 8px 13px; font-size: 0.8rem; }
+
+  /* Cards & Grids single column */
+  .services-grid, .projects-grid, .variants-grid,
+  .process-grid, .features-grid, .jobs-grid,
+  .form-grid, .hero-kpi-grid { grid-template-columns: 1fr; gap: 16px; }
+  .service-card-body { padding: 18px 18px 20px; }
+  .service-card-footer { flex-wrap: wrap; gap: 8px; }
+  .project-body { padding: 18px; }
+  .variant-card, .feature-card, .process-card, .job-card { padding: 20px 18px; }
+
+  /* Trusted clients neatly centered 2-up */
+  .clients-bar { padding: 30px 0; }
+  .clients-inner { flex-direction: column; text-align: center; gap: 18px; }
+  .clients-label { max-width: none; }
+  .clients-logos { gap: 10px; justify-content: center; width: 100%; }
+  .client-logo-box { padding: 7px 12px; }
+  .client-logo-box img { height: 32px; max-width: 112px; }
+  .client-text-badge { font-size: 0.8rem; padding: 7px 11px; }
+
+  /* Estimator & Forms */
+  .estimator-left, .estimator-right { padding: 24px 18px; }
+  .estimate-readout { padding: 16px; }
+  .estimate-range { font-size: 1.48rem; }
+  .form-control { font-size: 16px; } /* prevents iOS zoom on focus */
+
+  /* Founder split */
+  .founder-split { gap: 26px; }
+  .founder-photo-wrap { aspect-ratio: 4 / 4.2; border-radius: 16px; }
+  .founder-badge { left: 12px; right: 12px; bottom: 12px; padding: 11px 14px; }
+  .founder-sign { flex-direction: column; align-items: stretch; gap: 14px; }
+  .founder-sign .btn { width: 100%; }
+
+  /* Spec Table stacks cleanly on phones */
+  .spec-table, .spec-table tbody, .spec-table tr, .spec-table th, .spec-table td {
+    display: block;
+    width: 100%;
+  }
+  .spec-table th {
+    border-right: 0;
+    border-bottom: 0;
+    padding: 12px 16px 4px;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--precision-hover);
+  }
+  .spec-table td {
+    padding: 2px 16px 13px;
+    font-size: 0.91rem;
+    background: var(--white) !important;
+  }
+  .spec-table tr { border-bottom: 1px solid var(--border); }
+
+  /* Contact cards & Map */
+  .contact-card { padding: 22px 18px; }
+  .contact-info-row { padding: 12px; gap: 11px; }
+  .contact-info-icon { width: 38px; height: 38px; }
+  .contact-card .btn { width: 100%; }
+  .map-frame { height: 270px; margin-top: 20px; }
+
+  /* FAQ */
+  .faq-q { padding: 15px 16px; font-size: 0.93rem; }
+  .faq-a-inner { padding: 0 16px 16px; font-size: 0.9rem; }
+
+  /* CTA Banner */
+  .cta-banner { padding: 28px 20px; border-radius: 16px; }
+  .cta-banner h2 { font-size: 1.48rem; }
+
+  /* Footer & Perfect Circular WhatsApp FAB */
+  .site-footer { padding: 48px 0 88px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .wa-fab {
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border-radius: 50%;
+    right: 16px;
+    bottom: 16px;
+    display: grid;
+    place-items: center;
+  }
   .wa-fab span { display: none; }
-  .wa-fab { padding: 13px; border-radius: 50%; }
+  .wa-fab svg { width: 24px; height: 24px; }
+  .toast { width: calc(100vw - 32px); text-align: center; bottom: 80px; }
+}
+
+@media (max-width: 360px) {
+  .brand-tag { display: none; }
+  .brand-name { font-size: 0.9rem; }
+  .hero-title-light, .hero-title-navy { font-size: 1.56rem; }
+  .contact-pill-badge { font-size: 10.2px; padding: 3px 9px; }
 }
