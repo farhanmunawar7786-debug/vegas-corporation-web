@@ -1,92 +1,145 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://www.vegascorporation.in</loc>
+    <loc>https://www.vegascorporation.in/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>1.0</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/hero-steel.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.vegascorporation.in/about</loc>
+    <loc>https://www.vegascorporation.in/about/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/founder.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.vegascorporation.in/services</loc>
+    <loc>https://www.vegascorporation.in/services/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.95</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/peb-warehouse.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.vegascorporation.in/services/structural-steel-fabrication</loc>
+    <loc>https://www.vegascorporation.in/services/structural-steel-fabrication/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/hero-steel.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.vegascorporation.in/services/peb-industrial-sheds</loc>
+    <loc>https://www.vegascorporation.in/services/peb-industrial-sheds/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/peb-warehouse.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.vegascorporation.in/services/mezzanine-floors</loc>
+    <loc>https://www.vegascorporation.in/services/mezzanine-floors/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/mezzanine-platform.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.vegascorporation.in/services/scaffolding-mep-supports</loc>
+    <loc>https://www.vegascorporation.in/services/scaffolding-mep-supports/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/scaffolding-mep.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.vegascorporation.in/ms-gates</loc>
+    <loc>https://www.vegascorporation.in/ms-gates/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/ms-ss-gates.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.vegascorporation.in/rolling-shutter</loc>
+    <loc>https://www.vegascorporation.in/rolling-shutter/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/rolling-shutters.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.vegascorporation.in/services/fire-escape-staircases</loc>
+    <loc>https://www.vegascorporation.in/services/fire-escape-staircases/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/fire-escape.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.vegascorporation.in/ms-railings</loc>
+    <loc>https://www.vegascorporation.in/ms-railings/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/railings-staircase.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.vegascorporation.in/services/architectural-metalwork</loc>
+    <loc>https://www.vegascorporation.in/services/architectural-metalwork/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/architectural-canopy.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.vegascorporation.in/services/facade-cladding-glazing</loc>
+    <loc>https://www.vegascorporation.in/services/facade-cladding-glazing/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/facade-cladding.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.vegascorporation.in/services/stainless-steel-fabrication</loc>
+    <loc>https://www.vegascorporation.in/services/stainless-steel-fabrication/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/ss-fabrication.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.vegascorporation.in/services/cnc-laser-cutting</loc>
+    <loc>https://www.vegascorporation.in/services/cnc-laser-cutting/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/cnc-laser.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.vegascorporation.in/project</loc>
+    <loc>https://www.vegascorporation.in/project/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.85</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/architectural-canopy.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.vegascorporation.in/careers</loc>
+    <loc>https://www.vegascorporation.in/blog/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.85</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/peb-warehouse.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.vegascorporation.in/blog/peb-shed-cost-bangalore/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.75</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/peb-warehouse.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.vegascorporation.in/blog/ms-vs-ss-gates-railings-bangalore/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.75</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/ms-ss-gates.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.vegascorporation.in/blog/automatic-rolling-shutter-price-guide/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.75</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/rolling-shutters.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.vegascorporation.in/blog/structural-steel-fabrication-standards/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.75</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/hero-steel.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.vegascorporation.in/blog/cnc-laser-cutting-jali-designs-bangalore/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.75</priority>
+    <image:image><image:loc>https://www.vegascorporation.in/assets/images/cnc-laser.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.vegascorporation.in/careers/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.vegascorporation.in/contacts-us</loc>
+    <loc>https://www.vegascorporation.in/contacts-us/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.85</priority>
   </url>

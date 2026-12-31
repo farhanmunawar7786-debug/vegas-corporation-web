@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { SITE, SERVICES, PROJECTS, JOBS } from './src/data.mjs';
+import { BLOG_POSTS } from './src/blog-posts.mjs';
 import { ICONS } from './src/icons.mjs';
 
 const ROOT = process.cwd();
@@ -27,9 +28,9 @@ function waLink(msg) {
   return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}`;
 }
 
-function renderHead({ title, desc, slug, jsonLd = '', ogImage = 'assets/images/hero-steel.jpg' }) {
+function renderHead({ title, desc, slug, jsonLd = '', ogImage = 'assets/images/hero-steel.jpg', keywords = 'metal fabrication Bangalore, structural steel fabrication Bengaluru, PEB industrial sheds, MS gates, rolling shutters, stainless steel railings, CNC laser cutting, Vegas Corporation' }) {
   const p = getPrefix(slug);
-  const canonical = slug ? `${SITE.domain}/${slug}` : SITE.domain;
+  const canonical = slug ? `${SITE.domain}/${slug}/` : `${SITE.domain}/`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,12 +38,22 @@ function renderHead({ title, desc, slug, jsonLd = '', ogImage = 'assets/images/h
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>${title}</title>
   <meta name="description" content="${desc.replace(/"/g, '&quot;')}" />
+  <meta name="keywords" content="${keywords.replace(/"/g, '&quot;')}" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="geo.region" content="IN-KA" />
+  <meta name="geo.placename" content="Bengaluru" />
   <link rel="canonical" href="${canonical}" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:site_name" content="${SITE.name}" />
   <meta property="og:title" content="${title.replace(/"/g, '&quot;')}" />
   <meta property="og:description" content="${desc.replace(/"/g, '&quot;')}" />
   <meta property="og:url" content="${canonical}" />
   <meta property="og:image" content="${SITE.domain}/${ogImage}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${title.replace(/"/g, '&quot;')}" />
+  <meta name="twitter:description" content="${desc.replace(/"/g, '&quot;')}" />
+  <meta name="twitter:image" content="${SITE.domain}/${ogImage}" />
   <meta name="theme-color" content="#0284C7" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -124,7 +135,7 @@ function renderHeader(slug, activeKey) {
           </div>
         </div>
         <a class="nav-link ${activeKey === 'project' ? 'active' : ''}" href="${pageUrl(p, 'project')}">Projects</a>
-        <a class="nav-link ${activeKey === 'careers' ? 'active' : ''}" href="${pageUrl(p, 'careers')}">Careers</a>
+        <a class="nav-link ${activeKey === 'blog' ? 'active' : ''}" href="${pageUrl(p, 'blog')}">Guides</a>
         <a class="nav-link ${activeKey === 'contact' ? 'active' : ''}" href="${pageUrl(p, 'contacts-us')}">Contact</a>
       </nav>
 
@@ -148,6 +159,7 @@ function renderHeader(slug, activeKey) {
         <a href="${pageUrl(p, 'about')}">About Us</a>
         <a href="${pageUrl(p, 'services')}">All Fabrication Services (12)</a>
         <a href="${pageUrl(p, 'project')}">Completed Projects</a>
+        <a href="${pageUrl(p, 'blog')}">SEO Guides &amp; Blog</a>
         <a href="${pageUrl(p, 'careers')}">Careers</a>
         <a href="${pageUrl(p, 'contacts-us')}">Contact Us</a>
       </div>
@@ -212,6 +224,7 @@ function renderFooter(slug) {
             <li><a href="${pageUrl(p, 'about')}">About Us</a></li>
             <li><a href="${pageUrl(p, 'services')}">All 12 Services</a></li>
             <li><a href="${pageUrl(p, 'project')}">Completed Projects</a></li>
+            <li><a href="${pageUrl(p, 'blog')}">Guides &amp; Insights</a></li>
             <li><a href="${pageUrl(p, 'careers')}">Careers</a></li>
             <li><a href="${pageUrl(p, 'contacts-us')}">Contact Us</a></li>
             <li><a href="${SITE.profilePdf}" target="_blank" rel="noopener">Company Profile (PDF)</a></li>
@@ -302,24 +315,53 @@ function renderProjectCard(proj, prefix) {
 function buildHome() {
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: SITE.name,
-    url: SITE.domain,
-    image: `${SITE.domain}/assets/images/hero-steel.jpg`,
-    telephone: SITE.phonePrimaryRaw,
-    email: SITE.email,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'No. 669, 80 Feet Road, 2nd Block HBR Layout',
-      addressLocality: 'Bengaluru',
-      addressRegion: 'KA',
-      postalCode: '560043',
-      addressCountry: 'IN',
-    },
-    founder: { '@type': 'Person', name: SITE.founder },
-    sameAs: Object.values(SITE.socials),
-    areaServed: ['Bengaluru', 'Karnataka', 'India'],
-    description: 'Precision custom metal fabrication, structural steel engineering, PEB industrial sheds, MS/SS gates, rolling shutters, railings, facade cladding, and CNC laser cutting in Bengaluru.',
+    '@graph': [
+      {
+        '@type': ['LocalBusiness', 'GeneralContractor'],
+        '@id': `${SITE.domain}/#business`,
+        name: SITE.name,
+        url: `${SITE.domain}/`,
+        logo: `${SITE.domain}/assets/images/vc-logo.png`,
+        image: `${SITE.domain}/assets/images/hero-steel.jpg`,
+        telephone: SITE.phonePrimaryRaw,
+        email: SITE.email,
+        priceRange: '₹₹',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'No. 669, 80 Feet Road, 2nd Block HBR Layout',
+          addressLocality: 'Bengaluru',
+          addressRegion: 'KA',
+          postalCode: '560043',
+          addressCountry: 'IN',
+        },
+        geo: { '@type': 'GeoCoordinates', latitude: 13.0358, longitude: 77.6387 },
+        openingHoursSpecification: [{
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+          opens: '09:00',
+          closes: '19:00',
+        }],
+        founder: { '@type': 'Person', name: SITE.founder },
+        sameAs: Object.values(SITE.socials),
+        areaServed: ['HBR Layout', 'Whitefield', 'Hebbal', 'Peenya', 'Hoskote', 'Electronic City', 'Yelahanka', 'Indiranagar', 'Outer Ring Road', 'Bengaluru', 'Karnataka', 'India'],
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Metal & Structural Steel Fabrication Services',
+          itemListElement: SERVICES.map((s) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: s.title, url: `${SITE.domain}/${s.slug}/` },
+          })),
+        },
+        description: 'Precision custom metal fabrication, structural steel engineering, PEB industrial sheds, MS/SS gates, rolling shutters, railings, facade cladding, and CNC laser cutting in Bengaluru.',
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE.domain}/#website`,
+        url: `${SITE.domain}/`,
+        name: SITE.name,
+        publisher: { '@id': `${SITE.domain}/#business` },
+      },
+    ],
   });
 
   const featuredServices = [
@@ -801,24 +843,46 @@ function buildServiceDetailPages() {
 
     const jsonLd = JSON.stringify({
       '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: s.title,
-      description: s.metaDesc,
-      provider: {
-        '@type': 'LocalBusiness',
-        name: SITE.name,
-        url: SITE.domain,
-        telephone: SITE.phonePrimaryRaw,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: 'No. 669, 80 Feet Road, 2nd Block HBR Layout',
-          addressLocality: 'Bengaluru',
-          addressRegion: 'KA',
-          postalCode: '560043',
-          addressCountry: 'IN',
+      '@graph': [
+        {
+          '@type': 'Service',
+          name: s.title,
+          description: s.metaDesc,
+          url: `${SITE.domain}/${s.slug}/`,
+          image: `${SITE.domain}/${s.image}`,
+          provider: {
+            '@type': 'LocalBusiness',
+            name: SITE.name,
+            url: `${SITE.domain}/`,
+            telephone: SITE.phonePrimaryRaw,
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: 'No. 669, 80 Feet Road, 2nd Block HBR Layout',
+              addressLocality: 'Bengaluru',
+              addressRegion: 'KA',
+              postalCode: '560043',
+              addressCountry: 'IN',
+            },
+          },
+          areaServed: ['Bengaluru', 'Karnataka'],
         },
-      },
-      areaServed: { '@type': 'City', name: 'Bengaluru' },
+        {
+          '@type': 'FAQPage',
+          mainEntity: s.faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.domain}/` },
+            { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE.domain}/services/` },
+            { '@type': 'ListItem', position: 3, name: s.title, item: `${SITE.domain}/${s.slug}/` },
+          ],
+        },
+      ],
     });
 
     const html = `
@@ -1131,25 +1195,144 @@ ${renderFooter(slug)}`;
 }
 
 // ==========================================================================
-// 8. SEO: sitemap.xml, robots.txt, vercel.json
+// 7b. SEO BLOG / FABRICATION GUIDES HUB + ARTICLES
+// ==========================================================================
+function buildBlog() {
+  const slug = 'blog';
+  const p = getPrefix(slug);
+  const cards = BLOG_POSTS.map((post) => `
+    <article class="service-card reveal">
+      <a class="service-card-media" href="${pageUrl(p, post.slug)}">
+        <img src="${p}${post.image}" alt="${post.title}" decoding="async" />
+        <span class="service-tag">${post.category}</span>
+      </a>
+      <div class="service-card-body">
+        <span class="project-meta">${post.date} · ${post.readTime}</span>
+        <h3><a href="${pageUrl(p, post.slug)}">${post.title}</a></h3>
+        <p>${post.excerpt}</p>
+        <div class="service-card-footer">
+          <span class="service-spec">${post.category}</span>
+          <a class="link-arrow" href="${pageUrl(p, post.slug)}">Read Guide ${ICONS.arrowRight}</a>
+        </div>
+      </div>
+    </article>`).join('');
+
+  writePage('blog/index.html', `
+${renderHead({
+  title: 'Fabrication Guides, Cost Insights & Steel Trends | Vegas Corporation Bengaluru',
+  desc: 'Practical guides on PEB shed cost per sq.ft in Bengaluru, MS vs SS 304/316 gates & railings, automatic rolling shutters, IS 800 standards, and CNC laser jali designs.',
+  slug,
+  keywords: 'fabrication guides Bangalore, PEB cost guide, MS vs SS railing, rolling shutter price Bengaluru, structural steel IS 800',
+})}
+${renderHeader(slug, 'blog')}
+<main>
+  <section class="page-hero blueprint-grid">
+    <div class="container">
+      <div class="breadcrumb"><a href="${pageUrl(p, '')}">Home</a> / <span>Guides &amp; Insights</span></div>
+      <span class="eyebrow eyebrow-dark"><span class="eyebrow-dot"></span> Engineering Knowledge Hub</span>
+      <h1 class="section-title" style="max-width:820px">Bengaluru Fabrication Guides &amp; Industry Insights.</h1>
+      <p class="section-sub">Straightforward technical notes, cost factors, steel grade comparisons, and code-compliance checklists from our workshop floor.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="services-grid">${cards}</div>
+    </div>
+  </section>
+  ${renderCtaBanner(slug, 'Need Project-Specific Pricing?', 'Send your site dimensions or drawings to our Bengaluru engineers for an accurate, no-obligation quotation.')}
+</main>
+${renderFooter(slug)}`);
+
+  for (const post of BLOG_POSTS) {
+    const bp = getPrefix(post.slug);
+    const relSvc = SERVICES.find((s) => s.slug === post.relatedService) || SERVICES[0];
+    const jsonLd = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Article',
+          headline: post.title,
+          description: post.metaDesc,
+          image: `${SITE.domain}/${post.image}`,
+          datePublished: post.date,
+          dateModified: TODAY,
+          author: { '@type': 'Organization', name: SITE.name },
+          publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: `${SITE.domain}/assets/images/vc-logo.png` } },
+          mainEntityOfPage: `${SITE.domain}/${post.slug}/`,
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.domain}/` },
+            { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE.domain}/blog/` },
+            { '@type': 'ListItem', position: 3, name: post.title, item: `${SITE.domain}/${post.slug}/` },
+          ],
+        },
+      ],
+    });
+    const bodyHtml = post.sections.map((sec) => `
+      <div class="variant-card" style="margin-bottom:20px">
+        <h2 style="font-size:1.45rem">${sec.h}</h2>
+        <p style="font-size:1rem;line-height:1.72">${sec.p}</p>
+        ${sec.points ? `<ul class="check-list">${sec.points.map((pt) => `<li>${ICONS.check}<span>${pt}</span></li>`).join('')}</ul>` : ''}
+      </div>`).join('');
+
+    writePage(`${post.slug}/index.html`, `
+${renderHead({ title: post.metaTitle, desc: post.metaDesc, slug: post.slug, ogImage: post.image, keywords: post.keywords, jsonLd })}
+${renderHeader(post.slug, 'blog')}
+<main>
+  <section class="page-hero blueprint-grid">
+    <div class="container">
+      <div class="breadcrumb"><a href="${pageUrl(bp, '')}">Home</a> / <a href="${pageUrl(bp, 'blog')}">Guides</a> / <span>${post.category}</span></div>
+      <span class="eyebrow eyebrow-dark"><span class="eyebrow-dot"></span> ${post.category} · ${post.date} · ${post.readTime}</span>
+      <h1 class="section-title" style="max-width:860px">${post.title}</h1>
+      <p class="section-sub" style="max-width:700px">${post.excerpt}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container" style="max-width:860px">
+      <div class="service-hero-img" style="margin-bottom:32px;border:1px solid var(--border-strong);box-shadow:var(--sh-md)">
+        <img src="${bp}${post.image}" alt="${post.title}" decoding="async" />
+      </div>
+      ${bodyHtml}
+      <div class="more-services-strip" style="margin-top:32px">
+        <div>
+          <span class="project-meta">RELATED SERVICE</span>
+          <h3 style="margin-top:4px">${relSvc.title}</h3>
+        </div>
+        <a class="btn btn-primary btn-sm" href="${pageUrl(bp, relSvc.slug)}">Explore Service ${ICONS.arrowRight}</a>
+      </div>
+    </div>
+  </section>
+  ${renderCtaBanner(post.slug, `Planning ${relSvc.shortTitle} in Bengaluru?`, 'Speak directly with Vegas Corporation for certified materials, CAD drawings, and turnkey installation.')}
+</main>
+${renderFooter(post.slug)}`);
+  }
+}
+
+// ==========================================================================
+// 8. SEO: sitemap.xml, robots.txt, llms.txt, vercel.json
 // ==========================================================================
 function buildSeoFiles() {
   const urls = [
-    { loc: '', priority: '1.0' },
-    { loc: 'about', priority: '0.8' },
-    { loc: 'services', priority: '0.95' },
-    ...SERVICES.map((s) => ({ loc: s.slug, priority: '0.9' })),
-    { loc: 'project', priority: '0.85' },
-    { loc: 'careers', priority: '0.6' },
-    { loc: 'contacts-us', priority: '0.85' },
+    { loc: '', priority: '1.0', img: 'assets/images/hero-steel.jpg' },
+    { loc: 'about', priority: '0.8', img: 'assets/images/founder.png' },
+    { loc: 'services', priority: '0.95', img: 'assets/images/peb-warehouse.jpg' },
+    ...SERVICES.map((s) => ({ loc: s.slug, priority: '0.9', img: s.image })),
+    { loc: 'project', priority: '0.85', img: 'assets/images/architectural-canopy.jpg' },
+    { loc: 'blog', priority: '0.85', img: 'assets/images/peb-warehouse.jpg' },
+    ...BLOG_POSTS.map((b) => ({ loc: b.slug, priority: '0.75', img: b.image })),
+    { loc: 'careers', priority: '0.6', img: null },
+    { loc: 'contacts-us', priority: '0.85', img: null },
   ];
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.map((u) => `  <url>
-    <loc>${u.loc ? `${SITE.domain}/${u.loc}` : SITE.domain}</loc>
+    <loc>${u.loc ? `${SITE.domain}/${u.loc}/` : `${SITE.domain}/`}</loc>
     <lastmod>${TODAY}</lastmod>
-    <priority>${u.priority}</priority>
+    <priority>${u.priority}</priority>${u.img ? `\n    <image:image><image:loc>${SITE.domain}/${u.img}</image:loc></image:image>` : ''}
   </url>`).join('\n')}
 </urlset>
 `;
@@ -1162,7 +1345,25 @@ Sitemap: ${SITE.domain}/sitemap.xml
 `;
   writePage('robots.txt', robots);
 
-  const vercel = JSON.stringify({ cleanUrls: true, trailingSlash: false }, null, 2);
+  const llms = `# Vegas Corporation — Bengaluru Structural Steel & Metal Fabrication
+
+> ${SITE.name} is a structural engineering and precision custom metal fabrication contractor based in HBR Layout, Bengaluru, Karnataka, India, with ${SITE.experience} years of experience.
+
+- Website: ${SITE.domain}/
+- Address: ${SITE.address}
+- Phone: ${SITE.phonePrimary}, ${SITE.phoneSecondary}
+- Email: ${SITE.email}
+- Founder: ${SITE.founder} (${SITE.founderTitle})
+
+## Fabrication Services (12 Dedicated Pages)
+${SERVICES.map((s) => `- [${s.title}](${SITE.domain}/${s.slug}/): ${s.shortDesc}`).join('\n')}
+
+## Guides & Technical Insights
+${BLOG_POSTS.map((b) => `- [${b.title}](${SITE.domain}/${b.slug}/): ${b.excerpt}`).join('\n')}
+`;
+  writePage('llms.txt', llms);
+
+  const vercel = JSON.stringify({ cleanUrls: true, trailingSlash: true }, null, 2);
   writePage('vercel.json', vercel);
 }
 
@@ -1174,6 +1375,7 @@ buildServiceDetailPages();
 buildProjects();
 buildCareers();
 buildContact();
+buildBlog();
 buildSeoFiles();
 
-console.log(`Built ${6 + SERVICES.length} HTML pages + sitemap.xml + robots.txt + vercel.json!`);
+console.log(`Built ${7 + SERVICES.length + BLOG_POSTS.length} HTML pages + sitemap.xml + robots.txt + llms.txt + vercel.json!`);
